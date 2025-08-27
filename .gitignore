@@ -27,3 +27,22 @@ application-*.properties
 # Node (if any)
 node_modules/
 
+# IDE
+.metadata/
+.project
+.classpath
+.settings/
+.idea/
+*.iml
+
+# Build
+target/
+bin/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.properties
