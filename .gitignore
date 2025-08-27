@@ -1,0 +1,29 @@
+# Eclipse / STS
+.metadata/
+.project
+.classpath
+.settings/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Build outputs
+target/
+bin/
+build/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# env / secrets
+.env
+application-*.properties
+
+# Node (if any)
+node_modules/
+

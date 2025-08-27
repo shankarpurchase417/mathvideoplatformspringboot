@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html th:replace="~{student_layout :: layout(~{::content})}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${title}">Course Detail</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="row">
+            <div class="col-md-8">
+                <h1 th:text="${course.name}" class="fw-bold">Course Title</h1>
+                <p class="lead" th:text="${course.description}">Course Description...</p>
+                <p class="h4 fw-bold">Price: $<span th:text="${course.price}">0.00</span></p>
+				<a href="#" class="btn btn-primary btn-lg mt-3" th:onclick="'javascript:createOrder(\'' + ${course.id} + '\', \'' + ${course.price} + '\');'">Buy Now</a>
+
+				<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+				<script th:inline="javascript">
+				    /*<![CDATA[*/
+				    var razorpayKeyId = /*[[${@environment.getProperty('razorpay.key.id')}]]*/ 'YOUR_RAZORPAY_KEY_ID';
+
+				    function createOrder(courseId, amount) {
+				        var options = {
+				            "key": razorpayKeyId,
+				            "amount": amount * 100, // Amount in paise
+				            "currency": "INR",
+				            "name": "Math Video Platform",
+				            "description": "Payment for course " + courseId,
+				            "handler": function (response){
+				                // Payment success logic yahan aayega
+				                window.location.href = "/payment/success?razorpay_payment_id=" + response.razorpay_payment_id + "&razorpay_order_id=" + response.razorpay_order_id;
+				            },
+				            "prefill": {
+				                "name": "Guest User",
+				                "email": "guest@example.com"
+				            }
+				        };
+				        var rzp1 = new Razorpay(options);
+				        rzp1.open();
+				    }
+				    /*]]>*/
+				</script>
+            </div>
+        </div>
+        <hr class="my-4">
+        
+        <div class="mt-5">
+            <h2>Demo Videos</h2>
+            <div class="list-group">
+                <a th:href="@{/watch/{videoId}(videoId=${video.id})}" 
+                   class="list-group-item list-group-item-action" 
+                   th:each="video : ${demoVideos}">
+                    <span th:text="${video.title}">Video Title</span>
+                    <span class="badge bg-secondary float-end">Demo</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

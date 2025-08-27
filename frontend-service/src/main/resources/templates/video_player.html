@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html th:replace="~{student_layout :: layout(~{::content})}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${title}">Video Player</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h1 class="fw-bold" th:text="${video.title}">Video Title</h1>
+        
+        <div class="ratio ratio-16x9 mt-4">
+            <video th:src="${video.gcsUrl}" controls></video>
+        </div>
+        
+        <div class="mt-4">
+            <h2>Description</h2>
+            </div>
+    </div>
+</body>
+</html>
